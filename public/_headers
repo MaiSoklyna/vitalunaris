@@ -3,3 +3,13 @@
 # the embedded forms can't use ES Park and fall back to a system serif.
 /fonts/*
   Access-Control-Allow-Origin: *
+
+# Static images, logos and fonts: filenames are not hashed, so cache for a
+# week in the browser (instead of revalidating on every visit) and a month at
+# the edge. Bump the filename when an asset changes.
+/images/*
+  Cache-Control: public, max-age=604800, s-maxage=2592000
+/logo/*
+  Cache-Control: public, max-age=604800, s-maxage=2592000
+/fonts/*
+  Cache-Control: public, max-age=604800, s-maxage=2592000
