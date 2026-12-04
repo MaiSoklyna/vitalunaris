@@ -1,13 +1,15 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
   // VitaLunaris EmDash Worker — Cloudflare bindings.
+  // D1 moved 2026-12-02 from vitalunaris-cms (APAC, 3d58803d…) to vitalunaris-cms-eu
+  // (WEUR, read replication on) — the old APAC DB is kept as a fallback, do not point back to it.
   // database_id is filled in after `wrangler d1 create vitalunaris-cms`
   // (or by the Alchemy Labs /api/emdash provisioning flow).
   "name": "vitalunaris-site",
   "compatibility_date": "2025-06-01",
   "compatibility_flags": ["nodejs_compat"],
   "d1_databases": [
-    { "binding": "DB", "database_name": "vitalunaris-cms", "database_id": "3d58803d-a722-4ec4-bba8-38a6305b4bb1" }
+    { "binding": "DB", "database_name": "vitalunaris-cms-eu", "database_id": "773e6fd6-cd26-44da-bfe6-9bffbd5ad916" }
   ],
   "r2_buckets": [
     { "binding": "MEDIA", "bucket_name": "vitalunaris-media" }
